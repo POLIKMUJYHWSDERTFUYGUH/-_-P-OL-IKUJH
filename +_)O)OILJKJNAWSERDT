@@ -5,7 +5,8 @@ if game.PlaceId == 119326657442704 then
 	local targetdino = nil
 	local grabbing = false
 	local checkingprompt = false
-
+	local checkinggates = false
+	
 	local bb=game:service'VirtualUser'
 
 	game:service'Players'.LocalPlayer.Idled:connect(function()
@@ -168,21 +169,35 @@ if game.PlaceId == 119326657442704 then
 			targetdino = nil
 
 			if checkingprompt == false then
-				for _, spawnPoint in ipairs(workspace.DungeonMap:GetDescendants()) do
-					if spawnPoint.Name == "PlayerSpot" then
-						if targetDino then break end
-						
-						local character = game.Players.LocalPlayer.Character
-						local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
+				if checkinggates == false then
+					checkinggates = true
+					task.spawn(function()
+						for _, spawnPoint in ipairs(workspace.DungeonMap:GetDescendants()) do
+							if spawnPoint.Name == "PlayerSpot" then
+								if targetDino then 
+									break
+								end
+								if targetdino then 
+									break 
+								end
+								if checkingprompt then
+									break
+								end
+								local character = game.Players.LocalPlayer.Character
+								local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
 
-						if playerRoot and spawnPoint:IsA("BasePart") then
-							playerRoot.AssemblyLinearVelocity = Vector3.zero
-							playerRoot.CFrame = spawnPoint.CFrame
-							task.wait(1)
+								if playerRoot and spawnPoint:IsA("BasePart") then
+									playerRoot.AssemblyLinearVelocity = Vector3.zero
+									playerRoot.CFrame = spawnPoint.CFrame
+									task.wait(1)
+								end
+							end
+
 						end
-					end
-
+						checkinggates = false
+					end)
 				end
+				
 			end
 
 
