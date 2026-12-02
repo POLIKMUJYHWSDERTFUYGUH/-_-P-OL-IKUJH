@@ -89,6 +89,12 @@ if game.PlaceId == 119326657442704 then
 					if prompt.Parent and prompt.Enabled == true and checkingprompt ~= true then
 						checkingprompt = true
 
+						for i,promptstructure in pairs(prompt.Parent.Parent:GetChildren()) do
+							if promptstructure:IsA("BasePart") then
+								promptstructure.CanCollide = false
+							end
+						end
+
 						playerRoot.CFrame = prompt.Parent.CFrame
 						task.wait(0.15)
 						prompt:InputHoldBegin()
@@ -161,45 +167,28 @@ if game.PlaceId == 119326657442704 then
 
 			targetdino = nil
 
-		--[[
-		if checkingprompt == false then
-			for _, spawnPoint in ipairs(workspace.DungeonMap:GetDescendants()) do
-				if spawnPoint.Name == "PlayerSpot" then
-					local character = game.Players.LocalPlayer.Character
-					local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
+			if checkingprompt == false then
+				for _, spawnPoint in ipairs(workspace.DungeonMap:GetDescendants()) do
+					if spawnPoint.Name == "PlayerSpot" then
+						local character = game.Players.LocalPlayer.Character
+						local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
 
-					if playerRoot and spawnPoint:IsA("BasePart") then
-						playerRoot.AssemblyLinearVelocity = Vector3.zero
-						playerRoot.CFrame = spawnPoint.CFrame
-						task.wait(0.25)
+						if playerRoot and spawnPoint:IsA("BasePart") then
+							playerRoot.AssemblyLinearVelocity = Vector3.zero
+							playerRoot.CFrame = spawnPoint.CFrame
+							task.wait(1)
+						end
 					end
-				end
 
+				end
 			end
-		end
-]]
+
 
 		end
 
 		task.wait(0.05)
 	end
 else
---[[
-	local character = game.Players.LocalPlayer.Character
-	local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
-
-	if playerRoot then
-		playerRoot.AssemblyLinearVelocity = Vector3.zero
-		playerRoot.CFrame = workspace.DungeonEntrance.PadTrigger.CFrame
-	end
-
-	task.wait(2)
-	local args = {
-		"start"
-	}
-	game:GetService("ReplicatedStorage"):WaitForChild("DungeonPartyRemote"):FireServer(unpack(args))
-]]
-
 
 	local TeleportService = game:GetService("TeleportService")
 	local Players = game:GetService("Players")
@@ -216,5 +205,28 @@ else
 	TeleportService:Teleport(destinationPlaceId, player)
 
 
+	while true do
 
+		if string.find(workspace.DungeonEntrance.PadSignAnchor.PadSign.TextLabel.Text, "Stand") then
+			
+			local character = game.Players.LocalPlayer.Character
+			local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
+
+			if playerRoot then
+				playerRoot.AssemblyLinearVelocity = Vector3.zero
+				playerRoot.CFrame = workspace.DungeonEntrance.PadTrigger.CFrame
+			end
+
+			task.wait(2)
+			local args = {
+				"start"
+			}
+			game:GetService("ReplicatedStorage"):WaitForChild("DungeonPartyRemote"):FireServer(unpack(args))
+			
+			
+		end
+
+		task.wait(3)
+
+	end
 end
