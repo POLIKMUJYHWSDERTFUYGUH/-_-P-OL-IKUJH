@@ -170,7 +170,7 @@ if game.PlaceId == 119326657442704 then
 			if checkingprompt == false then
 				for _, spawnPoint in ipairs(workspace.DungeonMap:GetDescendants()) do
 					if spawnPoint.Name == "PlayerSpot" then
-						if targetDino then return end
+						if targetDino then break end
 						
 						local character = game.Players.LocalPlayer.Character
 						local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
