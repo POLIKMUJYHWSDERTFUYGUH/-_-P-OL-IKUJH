@@ -24,7 +24,7 @@ if game.PlaceId == 119326657442704 then
 
 		if Rejoining == false then
 
-			for i,texts in pairs(game:GetService("Players").LocalPlayer.PlayerGui.DungeonHUD.WaveBar) do
+			for i,texts in pairs(game:GetService("Players").LocalPlayer.PlayerGui.DungeonHUD.WaveBar:GetChildren()) do
 				if texts:IsA("TextLabel") then
 					if string.find(texts.Text, "Mecha") then
 						Rejoining = true
