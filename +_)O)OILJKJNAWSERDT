@@ -6,7 +6,7 @@ if game.PlaceId == 119326657442704 then
 	local grabbing = false
 	local checkingprompt = false
 	local checkinggates = false
-	
+
 	local bb=game:service'VirtualUser'
 
 	game:service'Players'.LocalPlayer.Idled:connect(function()
@@ -21,6 +21,32 @@ if game.PlaceId == 119326657442704 then
 			1
 		}
 		game:GetService("ReplicatedStorage"):WaitForChild("DungeonWeaponRemote"):FireServer(unpack(args))
+
+		if Rejoining == false then
+
+			for i,texts in pairs(game:GetService("Players").LocalPlayer.PlayerGui.DungeonHUD.WaveBar) do
+				if texts:IsA("TextLabel") then
+					if string.find(texts.Text, "Mecha") then
+						Rejoining = true
+
+						local TeleportService = game:GetService("TeleportService")
+						local Players = game:GetService("Players")
+
+						local player = Players.LocalPlayer
+						local destinationPlaceId = 119326657442704
+
+						if queue_on_teleport then
+							queue_on_teleport([[
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/POLIKMUJYHWSDERTFUYGUH/-_-P-OL-IKUJH/refs/heads/main/%2B_)O)OILJKJNAWSERDT"))()
+    ]])
+						end
+
+						TeleportService:Teleport(destinationPlaceId, player)
+
+					end
+				end
+			end
+		end
 
 		if game.Players.LocalPlayer.Character.Humanoid.Health == 0 then
 			if Rejoining == false then
@@ -197,7 +223,7 @@ if game.PlaceId == 119326657442704 then
 						checkinggates = false
 					end)
 				end
-				
+
 			end
 
 
@@ -225,7 +251,7 @@ else
 	while true do
 
 		if string.find(workspace.DungeonEntrance.PadSignAnchor.PadSign.TextLabel.Text, "Stand") then
-			
+
 			local character = game.Players.LocalPlayer.Character
 			local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
 
@@ -239,8 +265,8 @@ else
 				"start"
 			}
 			game:GetService("ReplicatedStorage"):WaitForChild("DungeonPartyRemote"):FireServer(unpack(args))
-			
-			
+
+
 		end
 
 		task.wait(3)
