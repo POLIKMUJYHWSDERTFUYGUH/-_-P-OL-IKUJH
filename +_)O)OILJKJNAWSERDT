@@ -26,7 +26,7 @@ if game.PlaceId == 119326657442704 then
 
 			for i,texts in pairs(game:GetService("Players").LocalPlayer.PlayerGui.DungeonHUD.WaveBar:GetChildren()) do
 				if texts:IsA("TextLabel") then
-					if string.find(texts.Text, "Mecha") then
+					if string.find(texts.Text, "Volcano") then
 						Rejoining = true
 
 						local TeleportService = game:GetService("TeleportService")
