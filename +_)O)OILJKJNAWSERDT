@@ -30,53 +30,6 @@ if game.PlaceId == 119326657442704 then
 		}
 		game:GetService("ReplicatedStorage"):WaitForChild("DungeonWeaponRemote"):FireServer(unpack(args))
 
-		if Rejoining == false then
-
-			for i,texts in pairs(game:GetService("Players").LocalPlayer.PlayerGui.DungeonHUD.WaveBar:GetChildren()) do
-				if texts:IsA("TextLabel") then
-					if string.find(texts.Text, "Rainbow Neon") then
-						Rejoining = true
-
-						local TeleportService = game:GetService("TeleportService")
-						local Players = game:GetService("Players")
-
-						local player = Players.LocalPlayer
-						local destinationPlaceId = 119326657442704
-
-						if queue_on_teleport then
-							queue_on_teleport([[
-       loadstring(game:HttpGet("https://raw.githubusercontent.com/POLIKMUJYHWSDERTFUYGUH/-_-P-OL-IKUJH/refs/heads/main/%2B_)O)OILJKJNAWSERDT"))()
-    ]])
-						end
-
-						TeleportService:Teleport(destinationPlaceId, player)
-
-					end
-				end
-			end
-		end
-
-		if game.Players.LocalPlayer.Character.Humanoid.Health == 0 then
-			if Rejoining == false then
-				Rejoining = true
-
-
-				local TeleportService = game:GetService("TeleportService")
-				local Players = game:GetService("Players")
-
-				local player = Players.LocalPlayer
-				local destinationPlaceId = 119326657442704
-
-				if queue_on_teleport then
-					queue_on_teleport([[
-       loadstring(game:HttpGet("https://raw.githubusercontent.com/POLIKMUJYHWSDERTFUYGUH/-_-P-OL-IKUJH/refs/heads/main/%2B_)O)OILJKJNAWSERDT"))()
-    ]])
-				end
-
-				TeleportService:Teleport(destinationPlaceId, player)
-
-			end
-		end
 
 
 
@@ -240,20 +193,6 @@ if game.PlaceId == 119326657442704 then
 		task.wait(0.05)
 	end
 else
-
-	local TeleportService = game:GetService("TeleportService")
-	local Players = game:GetService("Players")
-
-	local player = Players.LocalPlayer
-	local destinationPlaceId = 119326657442704
-
-	if queue_on_teleport then
-		queue_on_teleport([[
-       loadstring(game:HttpGet("https://raw.githubusercontent.com/POLIKMUJYHWSDERTFUYGUH/-_-P-OL-IKUJH/refs/heads/main/%2B_)O)OILJKJNAWSERDT"))()
-    ]])
-	end
-
-	TeleportService:Teleport(destinationPlaceId, player)
 
 
 	while true do
