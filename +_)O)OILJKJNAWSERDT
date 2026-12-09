@@ -299,26 +299,33 @@ else
 
 	while true do
 
-		if string.find(workspace.DungeonEntrance.PadSignAnchor.PadSign.TextLabel.Text, "Stand") then
+    if string.find(workspace.DungeonEntrance.PadSignAnchor.PadSign.TextLabel.Text, "Stand") then
 
-			local character = game.Players.LocalPlayer.Character
-			local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
+        local character = game.Players.LocalPlayer.Character
+        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+        local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
 
-			if playerRoot then
-				playerRoot.AssemblyLinearVelocity = Vector3.zero
-				playerRoot.CFrame = workspace.DungeonEntrance.PadTrigger.CFrame
-			end
+        if humanoid and playerRoot then
+            playerRoot.AssemblyLinearVelocity = Vector3.zero
 
-			task.wait(2)
-			local args = {
-				"start"
-			}
-			game:GetService("ReplicatedStorage"):WaitForChild("DungeonPartyRemote"):FireServer(unpack(args))
+            humanoid:MoveTo(
+                workspace.DungeonEntrance.PadTrigger.Position
+            )
 
+            humanoid.MoveToFinished:Wait()
+        end
 
-		end
+        task.wait(2)
 
-		task.wait(3)
+        local args = {"start"}
 
-	end
+        game:GetService("ReplicatedStorage")
+            :WaitForChild("DungeonPartyRemote")
+            :FireServer(unpack(args))
+
+    end
+
+    task.wait(3)
+end
+
 end
