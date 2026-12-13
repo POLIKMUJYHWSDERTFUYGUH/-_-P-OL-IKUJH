@@ -11,6 +11,27 @@ local Stats = game:GetService("Stats")
 
 local player = Players.LocalPlayer
 
+local siblings = {
+	[12136890672] = true,
+	[12123328258] = true,
+}
+
+local attemptLeave = false
+
+
+if game.Workspace:FindFirstChild("DungeonMap") then
+	
+	for i,WhoIs in pairs(game.Players:GetChildren()) do
+		if not siblings[WhoIs.UserId] then
+			if attemptLeave == false then
+				attemptLeave = true
+				game["Teleport Service"]:Teleport(5712833750,player)
+			end
+		end
+	end
+	
+end
+
 local maxping = 250
 local pingTooHigh = false
 
@@ -37,7 +58,7 @@ task.spawn(function()
 				allowswing = false
 			end
 		end
-		
+
 		task.wait(0.5)
 	end
 end)
@@ -69,7 +90,7 @@ if game.PlaceId == 119326657442704 then
 		for i,texts in pairs(game:GetService("Players").LocalPlayer.PlayerGui.DungeonHUD.WaveBar:GetChildren()) do
 			if texts:IsA("TextLabel") then
 				if game.Players.LocalPlayer.leaderstats.Level.Value >= 21000 then
-					
+
 					if string.find(texts.Text, "Volcano") then
 
 						character.Humanoid.Health = 0
@@ -82,11 +103,11 @@ if game.PlaceId == 119326657442704 then
 
 					end
 				end
-				
+
 			end
 		end
-		
-		
+
+
 		if allowswing then
 			local args = {
 				"swing",
@@ -94,10 +115,10 @@ if game.PlaceId == 119326657442704 then
 			}
 			game:GetService("ReplicatedStorage"):WaitForChild("DungeonWeaponRemote"):FireServer(unpack(args))
 		end
-		
-		
-		
-		
+
+
+
+
 		for i,items in pairs(game.Workspace.DungeonPickups:GetChildren()) do
 
 
@@ -145,7 +166,7 @@ if game.PlaceId == 119326657442704 then
 						end
 
 						playerRoot.CFrame = prompt.Parent.CFrame
-						
+
 						local camera = workspace.CurrentCamera
 						local targetPosition = prompt.Parent.Position
 
@@ -155,7 +176,7 @@ if game.PlaceId == 119326657442704 then
 							targetPosition + Vector3.new(0, 15, 0),
 							targetPosition
 						)
-						
+
 						task.wait(0.15)
 						prompt:InputHoldBegin()
 						task.wait(prompt.HoldDuration+ 0.1)
@@ -211,7 +232,7 @@ if game.PlaceId == 119326657442704 then
 			local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
 			local dinoRoot = targetDino:FindFirstChild("HumanoidRootPart")
 			local humanoid = targetDino:FindFirstChildOfClass("Humanoid")
-			
+
 			if playerRoot and dinoRoot and humanoid and humanoid.Health > 0 then
 				targetdino = dinoRoot
 
@@ -235,13 +256,13 @@ if game.PlaceId == 119326657442704 then
 			if checkingprompt == false then
 				if checkinggates == false then
 					checkinggates = true
-					
+
 					task.spawn(function()
-						
+
 						if game.Players.LocalPlayer and game.Players.LocalPlayer:WaitForChild("PlayerGui") and game.Players.LocalPlayer.PlayerGui:WaitForChild("DungeonHUD") and game.Players.LocalPlayer.PlayerGui.DungeonHUD:WaitForChild("WaveBar") then
 
 							for i,zones in pairs(workspace.DungeonMap:GetChildren()) do
-								
+
 								for i,texts in pairs(game:GetService("Players").LocalPlayer.PlayerGui.DungeonHUD.WaveBar:GetChildren()) do
 									if texts:IsA("TextLabel") then
 
@@ -273,16 +294,16 @@ if game.PlaceId == 119326657442704 then
 										end
 									end
 								end
-								
+
 							end
 
 						end
-						
+
 						checkinggates = false
-						
-						
-						
-						
+
+
+
+
 					end)
 				end
 
@@ -290,42 +311,42 @@ if game.PlaceId == 119326657442704 then
 
 
 		end
-		
 
-		
+
+
 		task.wait(0.05)
 	end
 else
 
 	while true do
 
-    if string.find(workspace.DungeonEntrance.PadSignAnchor.PadSign.TextLabel.Text, "Stand") then
+		if string.find(workspace.DungeonEntrance.PadSignAnchor.PadSign.TextLabel.Text, "Stand") then
 
-        local character = game.Players.LocalPlayer.Character
-        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-        local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
+			local character = game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
 
-        if humanoid and playerRoot then
-            playerRoot.AssemblyLinearVelocity = Vector3.zero
+			if humanoid and playerRoot then
+				playerRoot.AssemblyLinearVelocity = Vector3.zero
 
-            humanoid:MoveTo(
-                workspace.DungeonEntrance.PadTrigger.Position
-            )
+				humanoid:MoveTo(
+					workspace.DungeonEntrance.PadTrigger.Position
+				)
 
-            humanoid.MoveToFinished:Wait()
-        end
+				humanoid.MoveToFinished:Wait()
+			end
 
-        task.wait(2)
+			task.wait(2)
 
-        local args = {"start"}
+			local args = {"start"}
 
-        game:GetService("ReplicatedStorage")
-            :WaitForChild("DungeonPartyRemote")
-            :FireServer(unpack(args))
+			game:GetService("ReplicatedStorage")
+				:WaitForChild("DungeonPartyRemote")
+				:FireServer(unpack(args))
 
-    end
+		end
 
-    task.wait(3)
-end
+		task.wait(3)
+	end
 
 end
